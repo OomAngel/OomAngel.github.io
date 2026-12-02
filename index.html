@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Angel Marquez-Aguilar</title>
+<meta name="description" content="AI Strategy · Data Sci & Eng · 3D Sim & Robotics, for the life sciences and beyond.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --paper: #f7f5f0; --ink: #1c1c1b; --mute: #6f6c66; --line: #e2ded5; --card: #ffffff; --acc: #2a5bc4;
+  --strip: 18px;
+}
+@media (prefers-color-scheme: dark) {
+  :root { --paper: #111214; --ink: #ecebe7; --mute: #9b9890; --line: #2a2b2e; --card: #18191c; --acc: #7fa2ff; }
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--paper); color: var(--ink); }
+body { font: 17px/1.55 "IBM Plex Sans", system-ui, sans-serif; }
+a { color: var(--acc); text-decoration: none; }
+a:hover { text-decoration: underline; }
+.draft { background: #fff3c4; color: #5a4600; font: 13px/1.4 "IBM Plex Mono", monospace; padding: 8px 16px; text-align: center; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 calc(32px + var(--strip)) 0 24px; }
+/* the spectrum edge, as on the cards: fixed to the right side of the window */
+#edge { position: fixed; top: 0; right: 0; height: 100vh; width: 120px; pointer-events: none; }
+header { padding: 72px 0 40px; display: grid; grid-template-columns: 96px 1fr; gap: 28px; align-items: center; }
+.photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; }
+h1 { font-size: 44px; line-height: 1.05; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.5px; }
+.stmt { font-size: 19px; font-weight: 500; margin: 0; }
+.stmt2 { color: var(--mute); margin: 2px 0 0; }
+.hello { max-width: 640px; font-size: 19px; margin: 8px 0 26px; }
+.now { margin: -10px 0 22px; font-size: 16px; color: var(--mute); }
+.now b { color: var(--ink); font-weight: 600; }
+.links { display: flex; flex-wrap: wrap; gap: 10px; }
+.btn { border: 1.5px solid var(--ink); color: var(--ink); border-radius: 999px; padding: 6px 16px; font-weight: 500; font-size: 15px; }
+.btn.primary { background: var(--ink); color: var(--paper); }
+.btn:hover { text-decoration: none; opacity: .85; }
+h2 { font-size: 15px; font-family: "IBM Plex Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; color: var(--mute); margin: 64px 0 20px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.p { background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; display: flex; flex-direction: column; }
+.p.wide { grid-column: 1 / -1; display: grid; grid-template-columns: 1.1fr 1fr; }
+.p .img { background: #0d0d0d; aspect-ratio: 16 / 10; overflow: hidden; }
+.p.wide .img { aspect-ratio: auto; min-height: 300px; }
+.p .img img, .p .img video { width: 100%; height: 100%; object-fit: cover; display: block; }
+.p .img.contain img { object-fit: contain; background: #fff; }
+.p .body { padding: 18px 22px 22px; }
+.tag { font: 12px "IBM Plex Mono", monospace; color: var(--mute); text-transform: uppercase; letter-spacing: 1px; }
+.tag .priv { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 6px; }
+.p h3 { font-size: 22px; line-height: 1.2; margin: 6px 0 8px; }
+.p p { margin: 0 0 12px; }
+.p .go { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 500; font-size: 15px; }
+.ventures { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+.v { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; }
+.v b { display: block; font-size: 18px; }
+.cv { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+footer { margin: 72px 0 48px; padding-top: 28px; border-top: 1px solid var(--line); }
+footer .big { font-size: 28px; font-weight: 700; margin: 0 0 6px; }
+footer .contact { font: 16px "IBM Plex Mono", monospace; margin: 14px 0; }
+small { color: var(--mute); }
+@media (max-width: 760px) {
+  :root { --strip: 10px; }
+  #edge { width: 56px; }
+  header { grid-template-columns: 1fr; padding-top: 40px; }
+  h1 { font-size: 34px; }
+  .grid, .ventures { grid-template-columns: 1fr; }
+  .p.wide { grid-template-columns: 1fr; }
+  .wrap { padding: 0 calc(20px + var(--strip)) 0 16px; }
+}
+</style>
+</head>
+<body>
+<svg id="edge" aria-hidden="true"></svg>
+
+<div class="wrap">
+<header>
+  <img class="photo" src="assets/avatar.jpg" alt="Angel Marquez-Aguilar">
+  <div>
+    <h1>Angel Marquez-Aguilar</h1>
+    <p class="stmt">AI Strategy · Data Sci &amp; Eng · 3D Sim &amp; Robotics</p>
+    <p class="stmt2">for the life sciences and beyond</p>
+  </div>
+</header>
+
+<p class="hello">I make digital twins of things that grow and move.
+Visitor, complex problems are my speciality.</p>
+<p class="now"><b>Now:</b> open to roles in data, 3D and robotics for the life sciences, and to collaborations on digital twins of plants.</p>
+<div class="links">
+  <a class="btn primary" href="#contact">Say hello</a>
+  <a class="btn" href="https://github.com/OomAngel">GitHub</a>
+  <a class="btn" href="https://www.linkedin.com/in/angelmarquezaguilar">LinkedIn</a>
+  <a class="btn" href="cv.pdf">CV (PDF)</a>
+</div>
+
+<h2>Things I built ↓</h2>
+<div class="grid">
+
+  <article id="leap" class="p wide">
+    <div class="img"><video data-src="assets/leap.mp4" poster="assets/leap.jpg" muted loop playsinline preload="none" aria-label="A hand tracked in 3D, joints marked on the infrared image"></video></div>
+    <div class="body">
+      <div class="tag">Hand tracking · open source</div>
+      <h3>The software left. The hands stayed.</h3>
+      <p>When Ultraleap's download servers went dark, the original Leap Motion controller lost its software, and it never had any for ARM.
+      First I got the 2015 software running on a Jetson through an emulator, patching a bug in the emulator on the way.
+      Then I wrote my own 3D hand tracker for it on the Jetson's GPU, with no vendor software at all.</p>
+      <div class="go">
+        <a href="https://oomangel.github.io/leap-jetson/">Read the story →</a>
+        <a href="https://github.com/OomAngel/leap-jetson">leap-jetson</a>
+        <a href="https://github.com/OomAngel/leap-jetson/tree/main/fallback_v2_box64">The emulator route</a>
+      </div>
+    </div>
+  </article>
+
+  <article id="poesia" class="p">
+    <div class="img"><video data-src="assets/calaveritas.mp4" poster="assets/calaveritas.jpg" muted loop playsinline preload="none" style="object-position:center 20%" aria-label="Asking the Calaveritas page for a calaverita; the verse appears with its syllable counts"></video></div>
+    <div class="body">
+      <div class="tag">Language · open engine</div>
+      <h3>Death writes rhymes. On request.</h3>
+      <p>PoesIA is a Spanish-first poetry engine: a language model writes, and plain rules check every syllable and
+      rhyme. Its first public job: <i>calaveritas</i>, the Day of the Dead verses, for anyone you name. In the clip,
+      Death comes for me.</p>
+      <div class="go">
+        <a href="https://github.com/OomAngel/poesia">The engine →</a>
+      </div>
+    </div>
+  </article>
+
+  <article id="orchard" class="p">
+    <div class="img"><img src="assets/orchard.jpg" alt="Point cloud of an apple tree from a laser scan, coloured by height"></div>
+    <div class="body">
+      <div class="tag">3D · point clouds</div>
+      <h3>Apple trees, one laser point at a time.</h3>
+      <p>Terrestrial laser scans of real orchard trees, turned into clean per-tree point clouds, with a 3D viewer
+      to label them branch by branch, so pruning can be measured instead of guessed.</p>
+    </div>
+  </article>
+
+  <article id="twin" class="p">
+    <div class="img"><video data-src="assets/twin_pruning.mp4" poster="assets/twin.jpg" muted loop playsinline preload="none" aria-label="A robot arm makes pruning cuts on a scanned apple tree in a physics simulation"></video></div>
+    <div class="body">
+      <div class="tag">Simulation · robotics</div>
+      <h3>A robot rehearses a pruning from 2020.</h3>
+      <p>A digital twin of a scanned tree in a physics simulator. A robot arm tries the very cuts a human pruner made
+      that year: which ones can it reach, and with which arm?</p>
+    </div>
+  </article>
+
+  <article id="groimp" class="p">
+    <div class="img contain"><img src="assets/groimp.jpg" alt="A pruned tree model with new shoots regrowing"></div>
+    <div class="body">
+      <div class="tag">Plant modelling</div>
+      <h3>Plants grew in Java. I taught them Python.</h3>
+      <p>GroIMP is a language for growing virtual plants. I am rebuilding it in pure Python, checked against the
+      original model by model, so plant models can run next to the rest of the Python world.</p>
+    </div>
+  </article>
+
+  <article id="forest" class="p wide">
+    <div class="img"><video data-src="assets/forest.mp4" poster="assets/forest.jpg" muted loop playsinline preload="none" aria-label="A sensor platform drives through a virtual forest; camera, depth, segmentation and LiDAR views"></video></div>
+    <div class="body">
+      <div class="tag">Simulation · team project</div>
+      <h3>A forest that never grew, scanned by sensors that don't exist.</h3>
+      <p>At a Sino-European masterclass in Shanghai, our team built a virtual forest and drove simulated cameras and
+      LiDAR through it, to make labelled 3D plant data without a single field day.</p>
+      <div class="go"><a href="https://github.com/Nosl3n/Synthetic_Tree_G">Synthetic_Tree_G →</a></div>
+      <p><small>Video: Synthetic_Tree_G team (Nelson Broyer-Paco, Angel Marquez-Aguilar, Li Shi, Josine, Pacifique), MIT licence.</small></p>
+    </div>
+  </article>
+
+  <article id="board" class="p wide" style="display:block">
+    <div class="body">
+      <div class="tag">Electronics</div>
+      <h3>Hardware, but make it a pull request.</h3>
+      <p>An instrument controller board written as code: parts and connections in a text file, routing automated,
+      design rules checked on every change, like software.</p>
+    </div>
+  </article>
+
+</div>
+
+<h2>Ventures in progress</h2>
+<p class="hello" style="font-size:17px">Where my AI strategy work lives: deciding what AI should and should not do in a product, before anything is built.</p>
+<div class="ventures">
+  <div class="v"><b>CÓDICE·MX</b>Trustworthy evidence for Mexican medicinal plants: which plant, which chemistry, from
+  where. Oregano first.</div>
+  <div class="v"><b>Orchard twins</b>Digital twins of fruit trees, so pruning and orchard decisions can be tried
+  before the shears come out.</div>
+</div>
+
+<h2 id="cv">CV</h2>
+<div class="cv">
+  <a class="btn primary" href="cv.pdf">Download CV (PDF)</a>
+</div>
+
+<footer id="contact">
+  <p class="big">Let's build something strange and useful.</p>
+  <p>In three words: neurodivergent, complexity junkie, delivery maniac.</p>
+  <p>Roermond, the Netherlands. English, Spanish, some Dutch.</p>
+  <p class="contact" id="mail">angel.marquezaguilar [at] outlook [dot] com <button class="btn" type="button" id="showmail">show email</button></p>
+  <div class="links">
+    <a class="btn" href="https://github.com/OomAngel">GitHub</a>
+    <a class="btn" href="https://www.linkedin.com/in/angelmarquezaguilar">LinkedIn</a>
+  </div>
+  <p><small>© Angel Marquez-Aguilar</small></p>
+</footer>
+</div>
+
+<script>
+// Spectrum edge with the three curves, the same construction as the cards (440-540 nm, even lightness).
+function cmf(l){const g=(x,m,s1,s2)=>{const t=(x-m)/(x<m?s1:s2);return Math.exp(-0.5*t*t)};return[1.056*g(l,599.8,37.9,31)+.362*g(l,442,16,26.7)-.065*g(l,501.1,20.4,26.2),.821*g(l,568.8,46.9,40.5)+.286*g(l,530.9,16.3,31.1),1.217*g(l,437,11.8,36)+.681*g(l,459,26,13.8)]}
+function linToOklab([r,g,b]){const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),q=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.793617785*m-.0040720468*q,1.9779984951*l-2.428592205*m+.4505937099*q,.0259040371*l+.7827717662*m-.808675766*q]}
+function oklabToLin([L,a,b]){const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,q=(L-.0894841775*a-1.291485548*b)**3;return[4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.707614701*q]}
+function hueOf(l){const[X,Y,Z]=cmf(l);const[,a,b]=linToOklab([3.2406*X-1.5372*Y-.4986*Z,-.9689*X+1.8758*Y+.0415*Z,.0557*X-.204*Y+1.057*Z]);return Math.atan2(b,a)}
+function oklch(L,C,h){let lo=0,hi=C,rgb=null;for(let i=0;i<24;i++){const c=i===0?C:(lo+hi)/2;const lin=oklabToLin([L,c*Math.cos(h),c*Math.sin(h)]);const ok=lin.every(v=>v>=-1e-4&&v<=1+1e-4);if(i===0&&ok){rgb=lin;break}if(ok){lo=c;rgb=lin}else hi=c}if(!rgb)rgb=oklabToLin([L,0,0]);const enc=v=>{v=Math.max(0,Math.min(1,v));v=v<=.0031308?12.92*v:1.055*Math.pow(v,1/2.4)-.055;return Math.round(v*255).toString(16).padStart(2,"0")};return"#"+rgb.map(enc).join("")}
+function hexToLin(h){return[1,3,5].map(i=>{const v=parseInt(h.slice(i,i+2),16)/255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)})}
+function mixOk(h1,h2,t){const a=linToOklab(hexToLin(h1)),b=linToOklab(hexToLin(h2));const m=a.map((v,i)=>v+(b[i]-v)*t);return oklch(m[0],Math.hypot(m[1],m[2]),Math.atan2(m[2],m[1]))}
+function wavelengthRGB(l){let r=0,g=0,b=0;if(l<440){r=-(l-440)/60;b=1}else if(l<490){g=(l-440)/50;b=1}else if(l<510){g=1;b=-(l-510)/20}else if(l<580){r=(l-510)/70;g=1}else if(l<645){r=1;g=-(l-645)/65}else r=1;const c=v=>Math.round(255*Math.pow(v,.8)).toString(16).padStart(2,"0");return"#"+c(r)+c(g)+c(b)}
+const dark=matchMedia("(prefers-color-scheme: dark)").matches;
+const spec=t=>{const l=440+100*t;return mixOk(oklch(dark?.77:.55,.12,hueOf(l)),wavelengthRGB(l),.5)};
+const NS="http://www.w3.org/2000/svg";
+const el=(tag,a,p)=>{const e=document.createElementNS(NS,tag);for(const k in a)e.setAttribute(k,a[k]);p&&p.appendChild(e);return e};
+function draw(){
+  const svg=document.getElementById("edge");svg.innerHTML="";
+  const W=svg.clientWidth,H=svg.clientHeight,sw=parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--strip")),paper=getComputedStyle(document.body).backgroundColor;
+  svg.setAttribute("viewBox",`0 0 ${W} ${H}`);
+  const defs=el("defs",{},svg),lg=el("linearGradient",{id:"sg",gradientUnits:"userSpaceOnUse",x1:0,y1:H,x2:0,y2:0},defs);
+  for(let i=0;i<=16;i++)el("stop",{offset:(i/16).toFixed(3),"stop-color":spec(i/16)},lg);
+  el("rect",{x:W-sw,y:0,width:sw,height:H,fill:"url(#sg)"},svg);
+  const len=H*0.62,start=H*0.3,PEAKS=[.16,.42,.58,.8],gap=Math.max(3,sw*.3);
+  for(const t of PEAKS)el("rect",{x:W-sw-1,y:H-(start+t*len)-gap/2,width:sw+2,height:gap,fill:paper},svg);
+  if(innerWidth<760)return; // phones: the strip only, no curves over the text
+  const depth=W-sw-10,G=(x,m,s,p=1.6)=>Math.exp(-0.5*Math.pow(Math.abs(x-m)/s,p));
+  const P=[[.16,.05,1],[.42,.04,.79],[.58,.04,.62],[.8,.07,.62]];
+  for(const ps of [[P[0]],[P[1],P[2]],[P[3]]]){
+    const from=Math.max(0,ps[0][0]-.17),to=Math.min(1,ps[ps.length-1][0]+.17),pts=[];
+    for(let i=0;i<=240;i++){const t=from+(to-from)*i/240,v=ps.reduce((a,[m,sd,k])=>a+k*G(t,m,sd),0);pts.push([W-sw-4-v*depth,H-(start+t*len)])}
+    el("path",{d:"M"+pts.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"),fill:"none",stroke:"url(#sg)","stroke-width":2.2,"stroke-linecap":"round"},svg);
+  }
+}
+draw();addEventListener("resize",draw);
+// Email assembled only on click, against scrapers.
+document.getElementById("showmail").onclick=()=>{const u="angel.marquezaguilar",d="outlook.com",a=u+"@"+d;document.getElementById("mail").innerHTML=`<a href="mailto:${a}">${a}</a>`;};
+// Videos load and play only while on screen; with reduced motion they stay as still images.
+const still=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;
+  if(e.isIntersecting){if(!v.src)v.src=v.dataset.src;v.play().catch(()=>{});}else v.pause();}),{threshold:.25});
+if(!still)document.querySelectorAll("video[data-src]").forEach(v=>io.observe(v));
+</script>
+</body>
+</html>
