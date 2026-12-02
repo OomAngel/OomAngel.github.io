@@ -32,7 +32,7 @@ a:hover { text-decoration: underline; }
 .draft { background: #fff3c4; color: #5a4600; font: 13px/1.4 "IBM Plex Mono", monospace; padding: 8px 16px; text-align: center; }
 .wrap { max-width: 980px; margin: 0 auto; padding: 0 calc(32px + var(--strip)) 0 24px; }
 /* the spectrum edge, as on the cards: fixed to the right side of the window */
-#edge { position: fixed; top: 0; right: 0; height: 100vh; width: 120px; pointer-events: none; }
+#edge { position: fixed; top: 0; right: 0; height: 100vh; width: var(--strip); pointer-events: none; }
 header { padding: 72px 0 40px; display: grid; grid-template-columns: 96px 1fr; gap: 28px; align-items: center; }
 .photo { width: 96px; height: 96px; border-radius: 50%; object-fit: cover; display: block; }
 h1 { font-size: 44px; line-height: 1.05; margin: 0 0 10px; font-weight: 700; letter-spacing: -0.5px; }
@@ -70,7 +70,6 @@ footer .contact { font: 16px "IBM Plex Mono", monospace; margin: 14px 0; }
 small { color: var(--mute); }
 @media (max-width: 760px) {
   :root { --strip: 10px; }
-  #edge { width: 56px; }
   header { grid-template-columns: 1fr; padding-top: 40px; }
   h1 { font-size: 34px; }
   .grid, .ventures { grid-template-columns: 1fr; }
@@ -224,7 +223,7 @@ Visitor, complex problems are my speciality.</p>
 </div>
 
 <script>
-// Spectrum edge with the three curves, the same construction as the cards (440-540 nm, even lightness).
+// Spectrum edge: a plain strip, the same colours as the cards (440-540 nm, even lightness); no curves (Angel, 2026-12-02).
 function cmf(l){const g=(x,m,s1,s2)=>{const t=(x-m)/(x<m?s1:s2);return Math.exp(-0.5*t*t)};return[1.056*g(l,599.8,37.9,31)+.362*g(l,442,16,26.7)-.065*g(l,501.1,20.4,26.2),.821*g(l,568.8,46.9,40.5)+.286*g(l,530.9,16.3,31.1),1.217*g(l,437,11.8,36)+.681*g(l,459,26,13.8)]}
 function linToOklab([r,g,b]){const l=Math.cbrt(.4122214708*r+.5363325363*g+.0514459929*b),m=Math.cbrt(.2119034982*r+.6806995451*g+.1073969566*b),q=Math.cbrt(.0883024619*r+.2817188376*g+.6299787005*b);return[.2104542553*l+.793617785*m-.0040720468*q,1.9779984951*l-2.428592205*m+.4505937099*q,.0259040371*l+.7827717662*m-.808675766*q]}
 function oklabToLin([L,a,b]){const l=(L+.3963377774*a+.2158037573*b)**3,m=(L-.1055613458*a-.0638541728*b)**3,q=(L-.0894841775*a-1.291485548*b)**3;return[4.0767416621*l-3.3077115913*m+.2309699292*q,-1.2684380046*l+2.6097574011*m-.3413193965*q,-.0041960863*l-.7034186147*m+1.707614701*q]}
@@ -244,16 +243,6 @@ function draw(){
   const defs=el("defs",{},svg),lg=el("linearGradient",{id:"sg",gradientUnits:"userSpaceOnUse",x1:0,y1:H,x2:0,y2:0},defs);
   for(let i=0;i<=16;i++)el("stop",{offset:(i/16).toFixed(3),"stop-color":spec(i/16)},lg);
   el("rect",{x:W-sw,y:0,width:sw,height:H,fill:"url(#sg)"},svg);
-  const len=H*0.62,start=H*0.3,PEAKS=[.16,.42,.58,.8],gap=Math.max(3,sw*.3);
-  for(const t of PEAKS)el("rect",{x:W-sw-1,y:H-(start+t*len)-gap/2,width:sw+2,height:gap,fill:paper},svg);
-  if(innerWidth<760)return; // phones: the strip only, no curves over the text
-  const depth=W-sw-10,G=(x,m,s,p=1.6)=>Math.exp(-0.5*Math.pow(Math.abs(x-m)/s,p));
-  const P=[[.16,.05,1],[.42,.04,.79],[.58,.04,.62],[.8,.07,.62]];
-  for(const ps of [[P[0]],[P[1],P[2]],[P[3]]]){
-    const from=Math.max(0,ps[0][0]-.17),to=Math.min(1,ps[ps.length-1][0]+.17),pts=[];
-    for(let i=0;i<=240;i++){const t=from+(to-from)*i/240,v=ps.reduce((a,[m,sd,k])=>a+k*G(t,m,sd),0);pts.push([W-sw-4-v*depth,H-(start+t*len)])}
-    el("path",{d:"M"+pts.map(q=>q[0].toFixed(1)+" "+q[1].toFixed(1)).join("L"),fill:"none",stroke:"url(#sg)","stroke-width":2.2,"stroke-linecap":"round"},svg);
-  }
 }
 draw();addEventListener("resize",draw);
 // Email assembled only on click, against scrapers.
