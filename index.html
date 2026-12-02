@@ -58,7 +58,8 @@ h2 { font-size: 15px; font-family: "IBM Plex Mono", monospace; font-weight: 500;
 .tag .priv { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 6px; }
 .p h3 { font-size: 22px; line-height: 1.2; margin: 6px 0 8px; }
 .p p { margin: 0 0 12px; }
-.p .stack { font: 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--mute); margin: 0 0 12px; }
+.p .stack { font: 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--mute); margin: 0 0 4px; }
+.p .libs { font: 11.5px/1.5 "IBM Plex Mono", monospace; color: var(--mute); opacity: .7; margin: 0 0 12px; }
 .p .go { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 500; font-size: 15px; }
 .ventures { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .v { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; }
@@ -113,6 +114,7 @@ Visitor, complex problems are my speciality.</p>
       cut, how the tree grew back, and what was cut the next winter. Real orchard scans, turned into clean
       per-tree point clouds, with a 3D viewer to label them branch by branch, so pruning can be measured instead of guessed.</p>
       <p class="stack">RIEGL laser scanner · Python · MATLAB · CUDA · OpenGL · DVC</p>
+      <p class="libs">Open3D · laspy · NumPy · SciPy · pandas · PyTorch · CuPy · PySide6</p>
     </div>
   </article>
 
@@ -124,6 +126,7 @@ Visitor, complex problems are my speciality.</p>
       <p>A digital twin of a scanned tree in a physics simulator. A robot arm tries the very cuts a human pruner made
       that year: which ones can it reach, and with which arm?</p>
       <p class="stack">MuJoCo · Python · Franka Panda arm model · inverse kinematics</p>
+      <p class="libs">NumPy · h5py · Matplotlib</p>
     </div>
   </article>
 
@@ -148,6 +151,7 @@ Visitor, complex problems are my speciality.</p>
       First I got the 2015 software running on a Jetson through an emulator, patching a bug in the emulator on the way.
       Then I wrote my own 3D hand tracker for it on the Jetson's GPU, with no vendor software at all.</p>
       <p class="stack">Python · TensorRT · ONNX · CUDA · OpenCV · libusb · Jetson AGX Xavier</p>
+      <p class="libs">NumPy · ONNX Runtime · ctypes bindings to the CUDA runtime</p>
       <div class="go">
         <a href="https://oomangel.github.io/leap-jetson/">Read the story →</a>
         <a href="https://github.com/OomAngel/leap-jetson">leap-jetson</a>
@@ -164,6 +168,7 @@ Visitor, complex problems are my speciality.</p>
       <p>GroIMP is a language for growing virtual plants. I am rebuilding it for Python, without Java: checked against
       the original model by model, fast on the CPU and the GPU, so plant models can run next to the rest of the Python world.</p>
       <p class="stack">Python · Rust · Numba · CUDA</p>
+      <p class="libs">NumPy · SciPy · numba-cuda-mlir · NVIDIA Warp</p>
     </div>
   </article>
 
@@ -176,6 +181,7 @@ Visitor, complex problems are my speciality.</p>
       rhyme. Its first public job: <i>calaveritas</i>, the Day of the Dead verses, for anyone you name. In the clip,
       Death comes for me.</p>
       <p class="stack">Python · LLM APIs (DeepSeek, Gemma) · QLoRA fine&#8209;tuning · Docker</p>
+      <p class="libs">PyTorch · Transformers · PEFT · llama-cpp-python · Outlines · silabeador · pronouncing · spaCy · NLTK · MLflow</p>
       <div class="go">
         <a href="https://github.com/OomAngel/poesia">The engine →</a>
       </div>
@@ -202,6 +208,7 @@ Visitor, complex problems are my speciality.</p>
       <p>An instrument controller board written as code: parts and connections in a text file, routing automated,
       design rules checked on every change, like software.</p>
       <p class="stack">Atopile · KiCad · Freerouting · ESP32 · automatic design-rule checks</p>
+      <p class="libs">KiBot · KiKit</p>
     </div>
   </article>
 
