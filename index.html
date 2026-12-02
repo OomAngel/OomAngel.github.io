@@ -49,6 +49,7 @@ h2 { font-size: 15px; font-family: "IBM Plex Mono", monospace; font-weight: 500;
 .tag .priv { border: 1px solid var(--line); border-radius: 4px; padding: 0 6px; margin-left: 6px; }
 .p h3 { font-size: 22px; line-height: 1.2; margin: 6px 0 8px; }
 .p p { margin: 0 0 12px; }
+.p .stack { font: 12.5px/1.5 "IBM Plex Mono", monospace; color: var(--mute); margin: 0 0 12px; }
 .p .go { display: flex; flex-wrap: wrap; gap: 14px; font-weight: 500; font-size: 15px; }
 .ventures { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
 .v { border-left: 3px solid var(--line); padding: 4px 0 4px 16px; }
@@ -95,6 +96,29 @@ Visitor, complex problems are my speciality.</p>
 <h2>Things I built ↓</h2>
 <div class="grid">
 
+  <article id="orchard" class="p">
+    <div class="img"><video data-src="assets/orchard_seasons.mp4" poster="assets/orchard_seasons.jpg" muted loop playsinline preload="none" aria-label="One apple tree laser-scanned four times, before and after pruning in 2020 and 2021, each point cloud turning"></video></div>
+    <div class="body">
+      <div class="tag">3D · point clouds</div>
+      <h3>Apple trees, one laser point at a time.</h3>
+      <p>The same apple tree, laser-scanned before and after pruning in 2020 and again in 2021: what the pruner
+      cut, how the tree grew back, and what was cut the next winter. Real orchard scans, turned into clean
+      per-tree point clouds, with a 3D viewer to label them branch by branch, so pruning can be measured instead of guessed.</p>
+      <p class="stack">RIEGL laser scanner · Python · MATLAB · CUDA · OpenGL · DVC</p>
+    </div>
+  </article>
+
+  <article id="twin" class="p">
+    <div class="img"><video data-src="assets/twin_pruning.mp4" poster="assets/twin.jpg" muted loop playsinline preload="none" aria-label="A robot arm makes pruning cuts on a scanned apple tree in a physics simulation"></video></div>
+    <div class="body">
+      <div class="tag">Simulation · robotics</div>
+      <h3>A robot rehearses a pruning from 2020.</h3>
+      <p>A digital twin of a scanned tree in a physics simulator. A robot arm tries the very cuts a human pruner made
+      that year: which ones can it reach, and with which arm?</p>
+      <p class="stack">MuJoCo · Python · Franka Panda arm model · inverse kinematics</p>
+    </div>
+  </article>
+
   <article id="leap" class="p wide">
     <div class="img"><video data-src="assets/leap.mp4" poster="assets/leap.jpg" muted loop playsinline preload="none" aria-label="A hand tracked in 3D, joints marked on the infrared image"></video></div>
     <div class="body">
@@ -103,11 +127,23 @@ Visitor, complex problems are my speciality.</p>
       <p>When Ultraleap's download servers went dark, the original Leap Motion controller lost its software, and it never had any for ARM.
       First I got the 2015 software running on a Jetson through an emulator, patching a bug in the emulator on the way.
       Then I wrote my own 3D hand tracker for it on the Jetson's GPU, with no vendor software at all.</p>
+      <p class="stack">Python · TensorRT · ONNX · CUDA · OpenCV · libusb · Jetson AGX Xavier</p>
       <div class="go">
         <a href="https://oomangel.github.io/leap-jetson/">Read the story →</a>
         <a href="https://github.com/OomAngel/leap-jetson">leap-jetson</a>
         <a href="https://github.com/OomAngel/leap-jetson/tree/main/fallback_v2_box64">The emulator route</a>
       </div>
+    </div>
+  </article>
+
+  <article id="groimp" class="p">
+    <div class="img contain"><img src="assets/groimp.jpg" alt="A pruned tree model with new shoots regrowing"></div>
+    <div class="body">
+      <div class="tag">Plant modelling</div>
+      <h3>Plants grew in Java. I taught them Python.</h3>
+      <p>GroIMP is a language for growing virtual plants. I am rebuilding it for Python, without Java: checked against
+      the original model by model, fast on the CPU and the GPU, so plant models can run next to the rest of the Python world.</p>
+      <p class="stack">Python · Rust · Numba · CUDA</p>
     </div>
   </article>
 
@@ -119,39 +155,10 @@ Visitor, complex problems are my speciality.</p>
       <p>PoesIA is a Spanish-first poetry engine: a language model writes, and plain rules check every syllable and
       rhyme. Its first public job: <i>calaveritas</i>, the Day of the Dead verses, for anyone you name. In the clip,
       Death comes for me.</p>
+      <p class="stack">Python · LLM APIs (DeepSeek, Gemma) · QLoRA fine&#8209;tuning · Docker</p>
       <div class="go">
         <a href="https://github.com/OomAngel/poesia">The engine →</a>
       </div>
-    </div>
-  </article>
-
-  <article id="orchard" class="p">
-    <div class="img"><img src="assets/orchard.jpg" alt="Point cloud of an apple tree from a laser scan, coloured by height"></div>
-    <div class="body">
-      <div class="tag">3D · point clouds</div>
-      <h3>Apple trees, one laser point at a time.</h3>
-      <p>Terrestrial laser scans of real orchard trees, turned into clean per-tree point clouds, with a 3D viewer
-      to label them branch by branch, so pruning can be measured instead of guessed.</p>
-    </div>
-  </article>
-
-  <article id="twin" class="p">
-    <div class="img"><video data-src="assets/twin_pruning.mp4" poster="assets/twin.jpg" muted loop playsinline preload="none" aria-label="A robot arm makes pruning cuts on a scanned apple tree in a physics simulation"></video></div>
-    <div class="body">
-      <div class="tag">Simulation · robotics</div>
-      <h3>A robot rehearses a pruning from 2020.</h3>
-      <p>A digital twin of a scanned tree in a physics simulator. A robot arm tries the very cuts a human pruner made
-      that year: which ones can it reach, and with which arm?</p>
-    </div>
-  </article>
-
-  <article id="groimp" class="p">
-    <div class="img contain"><img src="assets/groimp.jpg" alt="A pruned tree model with new shoots regrowing"></div>
-    <div class="body">
-      <div class="tag">Plant modelling</div>
-      <h3>Plants grew in Java. I taught them Python.</h3>
-      <p>GroIMP is a language for growing virtual plants. I am rebuilding it in pure Python, checked against the
-      original model by model, so plant models can run next to the rest of the Python world.</p>
     </div>
   </article>
 
@@ -162,6 +169,7 @@ Visitor, complex problems are my speciality.</p>
       <h3>A forest that never grew, scanned by sensors that don't exist.</h3>
       <p>At a Sino-European masterclass in Shanghai, our team built a virtual forest and drove simulated cameras and
       LiDAR through it, to make labelled 3D plant data without a single field day.</p>
+      <p class="stack">NVIDIA Isaac Sim · Python · simulated LiDAR and cameras</p>
       <div class="go"><a href="https://github.com/Nosl3n/Synthetic_Tree_G">Synthetic_Tree_G →</a></div>
       <p><small>Video: Synthetic_Tree_G team (Nelson Broyer-Paco, Angel Marquez-Aguilar, Li Shi, Josine, Pacifique), MIT licence.</small></p>
     </div>
@@ -173,6 +181,7 @@ Visitor, complex problems are my speciality.</p>
       <h3>Hardware, but make it a pull request.</h3>
       <p>An instrument controller board written as code: parts and connections in a text file, routing automated,
       design rules checked on every change, like software.</p>
+      <p class="stack">Atopile · KiCad · Freerouting · ESP32 · automatic design-rule checks</p>
     </div>
   </article>
 
