@@ -44,6 +44,7 @@ h1 { font-size: 44px; line-height: 1.05; margin: 0 0 10px; font-weight: 700; let
 .links { display: flex; flex-wrap: wrap; gap: 10px; }
 .btn { border: 1.5px solid var(--ink); color: var(--ink); border-radius: 999px; padding: 6px 16px; font-weight: 500; font-size: 15px; }
 .btn.primary { background: var(--ink); color: var(--paper); }
+button.btn { background: none; color: var(--ink); cursor: pointer; }
 .btn:hover { text-decoration: none; opacity: .85; }
 h2 { font-size: 15px; font-family: "IBM Plex Mono", monospace; font-weight: 500; text-transform: uppercase; letter-spacing: 1.5px; color: var(--mute); margin: 64px 0 20px; }
 .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
@@ -77,6 +78,11 @@ small { color: var(--mute); }
   .p.wide { grid-template-columns: 1fr; }
   .wrap { padding: 0 calc(20px + var(--strip)) 0 16px; }
 }
+/* logos (logos.py) */
+.p .stack a.lg, .p .libs a.lg { color: inherit; white-space: nowrap; }
+.p .stack img.lg, .p .libs img.lg { width: 14px; height: 14px; vertical-align: -2px; margin-right: 4px; border-radius: 3px; }
+@media (prefers-color-scheme: dark) { .p .stack img.lg, .p .libs img.lg { background: #fff; padding: 1px; } }
+.tm { color: var(--mute); max-width: 720px; }
 </style>
 </head>
 <body>
@@ -114,8 +120,8 @@ Visitor, complex problems are my speciality.</p>
       its agents may do, and a hub that routes questions between them. Of the 70 things the agents can do, 44 only
       read; of the 26 that change something, 24 wait for my approval. The same pattern can give a company's people and
       agents one governed view of its data, processes and knowledge, on Azure and Databricks or on open-source services.</p>
-      <p class="stack">Claude Code agents · Python · Azure (OpenAI, AI Search, Container Apps, Entra ID) · Databricks · MLflow · GitHub Actions</p>
-      <p class="libs">DuckDB · pgvector · Neo4j · Delta Lake · PySpark · OpenTelemetry · pre-commit · gitleaks</p>
+      <p class="stack">Claude Code agents · <a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · Azure (OpenAI, AI Search, Container Apps, Entra ID) · Databricks · <a class="lg" href="https://mlflow.org"><img class="lg" src="assets/logos/mlflow.svg" alt="">MLflow</a> · GitHub Actions</p>
+      <p class="libs">DuckDB · pgvector · Neo4j · <a class="lg" href="https://delta.io"><img class="lg" src="assets/logos/delta-lake-icon.svg" alt="">Delta Lake</a> · PySpark · <a class="lg" href="https://opentelemetry.io"><img class="lg" src="assets/logos/opentelemetry.svg" alt="">OpenTelemetry</a> · pre-commit · gitleaks</p>
       <div class="go"><a href="https://github.com/OomAngel/poesia-evalkit">The governed agent, open →</a> &nbsp; <a href="floor/">See the floor →</a></div>
     </div>
   </article>
@@ -128,8 +134,8 @@ Visitor, complex problems are my speciality.</p>
       <p>The same apple tree, laser-scanned before and after pruning in 2020 and again in 2021: what the pruner
       cut, how the tree grew back, and what was cut the next winter. Real orchard scans, turned into clean
       per-tree point clouds, with a 3D viewer to label them branch by branch, so pruning can be measured instead of guessed.</p>
-      <p class="stack">RIEGL laser scanner · Python · MATLAB · CUDA · OpenGL · DVC</p>
-      <p class="libs">Open3D · laspy · NumPy · SciPy · pandas · PyTorch · CuPy · PySide6</p>
+      <p class="stack">RIEGL laser scanner · <a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · MATLAB · CUDA · OpenGL · DVC</p>
+      <p class="libs">Open3D · laspy · <a class="lg" href="https://numpy.org"><img class="lg" src="assets/logos/numpy.svg" alt="">NumPy</a> · <a class="lg" href="https://scipy.org"><img class="lg" src="assets/logos/scipy.svg" alt="">SciPy</a> · <a class="lg" href="https://pandas.pydata.org"><img class="lg" src="assets/logos/pandas-icon.svg" alt="">pandas</a> · <a class="lg" href="https://pytorch.org"><img class="lg" src="assets/logos/pytorch.svg" alt="">PyTorch</a> · CuPy · <a class="lg" href="https://doc.qt.io/qtforpython-6/"><img class="lg" src="assets/logos/qt.svg" alt="">PySide6</a></p>
     </div>
   </article>
 
@@ -140,8 +146,8 @@ Visitor, complex problems are my speciality.</p>
       <h3>A robot rehearses a pruning from 2020.</h3>
       <p>A digital twin of a scanned tree in a physics simulator. A robot arm tries the very cuts a human pruner made
       that year: which ones can it reach, and with which arm?</p>
-      <p class="stack">MuJoCo · Python · Franka Panda arm model · inverse kinematics</p>
-      <p class="libs">NumPy · h5py · Matplotlib</p>
+      <p class="stack">MuJoCo · <a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · Franka Panda arm model · inverse kinematics</p>
+      <p class="libs"><a class="lg" href="https://numpy.org"><img class="lg" src="assets/logos/numpy.svg" alt="">NumPy</a> · h5py · <a class="lg" href="https://matplotlib.org"><img class="lg" src="assets/logos/matplotlib-icon.svg" alt="">Matplotlib</a></p>
     </div>
   </article>
 
@@ -165,8 +171,8 @@ Visitor, complex problems are my speciality.</p>
       <p>When Ultraleap's download servers went dark, the original Leap Motion controller lost its software, and it never had any for ARM.
       First I got the 2015 software running on a Jetson through an emulator, patching a bug in the emulator on the way.
       Then I wrote my own 3D hand tracker for it on the Jetson's GPU, with no vendor software at all.</p>
-      <p class="stack">Python · TensorRT · ONNX · CUDA · OpenCV · libusb · Jetson AGX Xavier</p>
-      <p class="libs">NumPy · ONNX Runtime · ctypes bindings to the CUDA runtime</p>
+      <p class="stack"><a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · TensorRT · <a class="lg" href="https://onnx.ai"><img class="lg" src="assets/logos/onnx.svg" alt="">ONNX</a> · CUDA · <a class="lg" href="https://opencv.org"><img class="lg" src="assets/logos/opencv.svg" alt="">OpenCV</a> · libusb · Jetson AGX Xavier</p>
+      <p class="libs"><a class="lg" href="https://numpy.org"><img class="lg" src="assets/logos/numpy.svg" alt="">NumPy</a> · ONNX Runtime · ctypes bindings to the CUDA runtime</p>
       <div class="go">
         <a href="https://oomangel.github.io/leap-jetson/">Read the story →</a>
         <a href="https://github.com/OomAngel/leap-jetson">leap-jetson</a>
@@ -182,8 +188,8 @@ Visitor, complex problems are my speciality.</p>
       <h3>Plants grew in Java. I taught them Python.</h3>
       <p>GroIMP is a language for growing virtual plants. I am rebuilding it for Python, without Java: checked against
       the original model by model, fast on the CPU and the GPU, so plant models can run next to the rest of the Python world.</p>
-      <p class="stack">Python · Rust · Numba · CUDA</p>
-      <p class="libs">NumPy · SciPy · numba-cuda-mlir · NVIDIA Warp</p>
+      <p class="stack"><a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · <a class="lg" href="https://www.rust-lang.org"><img class="lg" src="assets/logos/rust.svg" alt="">Rust</a> · <a class="lg" href="https://numba.pydata.org"><img class="lg" src="assets/logos/numba.svg" alt="">Numba</a> · CUDA</p>
+      <p class="libs"><a class="lg" href="https://numpy.org"><img class="lg" src="assets/logos/numpy.svg" alt="">NumPy</a> · <a class="lg" href="https://scipy.org"><img class="lg" src="assets/logos/scipy.svg" alt="">SciPy</a> · numba-cuda-mlir · NVIDIA Warp</p>
     </div>
   </article>
 
@@ -195,8 +201,8 @@ Visitor, complex problems are my speciality.</p>
       <p>PoesIA is a Spanish-first poetry engine: a language model writes, and plain rules check every syllable and
       rhyme. Its first public job: <i>calaveritas</i>, the Day of the Dead verses, for anyone you name. In the clip,
       Death comes for me.</p>
-      <p class="stack">Python · LLM APIs (DeepSeek, Gemma) · QLoRA fine&#8209;tuning · Docker</p>
-      <p class="libs">PyTorch · Transformers · PEFT · llama-cpp-python · Outlines · silabeador · pronouncing · spaCy · NLTK · MLflow</p>
+      <p class="stack"><a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · LLM APIs (DeepSeek, Gemma) · QLoRA fine&#8209;tuning · Docker</p>
+      <p class="libs"><a class="lg" href="https://pytorch.org"><img class="lg" src="assets/logos/pytorch.svg" alt="">PyTorch</a> · <a class="lg" href="https://huggingface.co/docs/transformers"><img class="lg" src="assets/logos/hf-logo.svg" alt="">Transformers</a> · <a class="lg" href="https://huggingface.co/docs/peft"><img class="lg" src="assets/logos/hf-logo.svg" alt="">PEFT</a> · <a class="lg" href="https://github.com/ggml-org/llama.cpp"><img class="lg" src="assets/logos/llama-cpp.svg" alt="">llama-cpp-python</a> · <a class="lg" href="https://github.com/dottxt-ai/outlines"><img class="lg" src="assets/logos/outlines.svg" alt="">Outlines</a> · silabeador · pronouncing · spaCy · NLTK · <a class="lg" href="https://mlflow.org"><img class="lg" src="assets/logos/mlflow.svg" alt="">MLflow</a></p>
       <div class="go">
         <a href="https://github.com/OomAngel/poesia">The engine →</a>
       </div>
@@ -210,7 +216,7 @@ Visitor, complex problems are my speciality.</p>
       <h3>A forest that never grew, scanned by sensors that don't exist.</h3>
       <p>At a Sino-European masterclass in Shanghai, our team built a virtual forest and drove simulated cameras and
       LiDAR through it, to make labelled 3D plant data without a single field day.</p>
-      <p class="stack">NVIDIA Isaac Sim · Python · simulated LiDAR and cameras</p>
+      <p class="stack">NVIDIA Isaac Sim · <a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · simulated LiDAR and cameras</p>
       <div class="go"><a href="https://github.com/Nosl3n/Synthetic_Tree_G">Synthetic_Tree_G →</a></div>
       <p><small>Video: Synthetic_Tree_G team (Nelson Broyer-Paco, Angel Marquez-Aguilar, Li Shi, Josine, Pacifique), MIT licence.</small></p>
     </div>
@@ -222,8 +228,35 @@ Visitor, complex problems are my speciality.</p>
       <h3>Hardware, but make it a pull request.</h3>
       <p>An instrument controller board written as code: parts and connections in a text file, routing automated,
       design rules checked on every change, like software.</p>
-      <p class="stack">Atopile · KiCad · Freerouting · ESP32 · automatic design-rule checks</p>
+      <p class="stack">Atopile · <a class="lg" href="https://www.kicad.org"><img class="lg" src="assets/logos/kicad.png" alt="">KiCad</a> · Freerouting · ESP32 · automatic design-rule checks</p>
       <p class="libs">KiBot · KiKit</p>
+    </div>
+  </article>
+
+  <article id="careergraph" class="p">
+    <div class="img"><img src="assets/careerkg.png" alt="A typed knowledge graph of a career record"></div>
+    <div class="body">
+      <div class="tag">Knowledge graph · LLM safety</div>
+      <h3>A knowledge graph that keeps a model honest.</h3>
+      <p>My job-application assistant drafts with a language model, and nothing goes out until I approve it. A typed
+      knowledge graph of my own record decides what the model may not see or cite: confidential work is never reached
+      (0 leaks in 228 attack questions on the server's copy), disputed facts are held out of drafts, and every link says
+      where it came from. I measured it first: it did not make drafts better, so I gave it the job it does well.</p>
+      <p class="stack"><a class="lg" href="https://www.python.org"><img class="lg" src="assets/logos/python.svg" alt="">Python™</a> · SQLite · Neo4j (mirror) · Docker</p>
+      <p class="libs">mypy · import-linter · pytest</p>
+    </div>
+  </article>
+
+  <article id="aistack" class="p" style="display:block">
+    <div class="body">
+      <div class="tag">AI stack · what I build with</div>
+      <h3>The AI stack I actually use.</h3>
+      <p><b>Agents and harness:</b> Claude Code with skills, hooks and subagents, and MCP servers.<br>
+      <b>Models:</b> Claude, DeepSeek, Gemma and Qwen, through Groq, OpenRouter and Ollama.<br>
+      <b>Retrieval and data:</b> bge-m3, pgvector, Neo4j, DuckDB, Docling, GROBID.<br>
+      <b>Platforms:</b> Azure (OpenAI, AI Search), Databricks, MLflow.<br>
+      <b>Training and edge:</b> QLoRA (PEFT), ONNX and TensorRT on Jetson.<br>
+      <b>Checks:</b> Lean proofs, pre-commit, gitleaks, OpenTelemetry.</p>
     </div>
   </article>
 
@@ -252,6 +285,7 @@ Visitor, complex problems are my speciality.</p>
     <a class="btn" href="https://github.com/OomAngel">GitHub</a>
     <a class="btn" href="https://www.linkedin.com/in/angelmarquezaguilar">LinkedIn</a>
   </div>
+  <p class="tm"><small>Logos link to each project, as their owners ask. All trademarks belong to their owners; this site is not affiliated with or endorsed by any of them. Python is a trademark of the Python Software Foundation. NumPy, SciPy, pandas and Matplotlib are trademarks of NumFOCUS. Numba is a mark owned by Anaconda, Inc. Rust logo by the Rust Foundation, CC BY. KiCad icon from kicad.org, CC BY 3.0. llama.cpp mark from github.com/ggml-org/llama-brand.</small></p>
   <p><small>© Angel Marquez-Aguilar</small></p>
 </footer>
 </div>
